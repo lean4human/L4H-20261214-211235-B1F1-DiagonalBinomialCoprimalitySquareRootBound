@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15",
-      "source": {
-        "revision": "acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
-        "path": "README.md",
-        "sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "OEIS entry A390107. Sequence definition and first comment under Comments. The Author section lists Zhi-Wei Sun and dates the entry October 25, 2025.\nOEIS 条目 A390107。数列定义及评论栏首条。作者栏署名孙智伟，日期为二〇二五年十月二十五日。",
-        "prior_credit": "Zhi-Wei Sun authored the OEIS entry, which states the bounded coprimality conjecture and reports a finite check. Yuqing He and Pingzhi Yuan isolated the related diagonal nondivisibility question in their paper. Trureturing proved that earlier positive-witness assertion in the cited Lean revision.\n孙智伟署名的 OEIS 条目提出了有界互素猜想，并报告了有限范围内的核验。Yuqing He 与 Pingzhi Yuan 在论文中单独提出了相关的对角不整除问题。Trureturing 在所引 Lean 固定版本中证明了该项较早的不整除见证命题。"
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $m$ satisfying the following equality, when such an integer exists.\n$$\n\\gcd\\!\\left(m(n-1)+1,\\binom{mn^2}{mn}\\right)=1.\n$$\n\nProve or disprove that for every positive integer $n$, such a least witness exists and satisfies\n$$\na(n)\\le \\sqrt{3n+4}.\n$$",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于对角二项式系数最小互素见证的平方根上界猜想",
           "value": "该猜想给出最小见证的显式上界，要求二项式系数避开随见证变化的除数的所有素因子。若猜想成立，则对每个至少为三的对角参数也能得到正整数不整除见证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 时移动因子和二项式系数均为 1，所以 a(1)=1。n=2 时 m=1 的最大公因数为 2，m=2 的最大公因数为 1，故 a(2)=2。n=0 与 m=0 被正值条件排除。n=32 时 a(32)=10，平方界取等号。",
+        "correspondence": {
+          "conclusion": "对每个正整数 n，存在满足互素条件的最小正整数 m，且 m 的平方至多为 3n+4。正整数上的平方保序使这个界与原文的平方根界等价。",
+          "correspondence": "Target 第 4 至 10 行依次给出 n 的全称量词、m 的正值存在量词、自然数互素、平方界以及对任意正互素见证 t 的比较。Nat.choose 的两项分别是 mn² 与 mn。令 Sₙ 为满足条件的正整数集合。原文断言 Sₙ 非空且 min Sₙ ≤ √(3n+4)，Target 的见证正是 min Sₙ。",
+          "definitions": "a(n) 是同一 n 下全部正互素见证中的最小值。C(k,j) 是 k! 除以 j!(k−j)!。当 n,m 为正整数时，0 < mn ≤ mn²，且两项之间的差为 mn(n−1)。",
+          "hypotheses": "对所有正整数 n，选取可依赖于 n 的正整数 m。检验最小性时，比较量 t 取同一 n 下的所有正整数，并在 t 满足同一互素条件时要求 m ≤ t。",
+          "reviewer": "site-review-UJNkF-pN9SFy6_-5aNSwnksC8N7kRGlZEZp-ihDNdUM",
+          "scope": "本审查对应永久题号 L4H-20261214-211235-B1F1-DiagonalBinomialCoprimalitySquareRootBound 的冻结修订 1。对照孙智伟 2025 年 OEIS 猜想、2012 年母猜想的引述、He 与 Yuan 2024 年明确提出的对角不整除子问，以及 Trureturing 对该子问的固定定理。https://oeis.org/A390107 https://doi.org/10.1017/S1446788712000171 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L456",
+          "source_statement": "OEIS A390107 的数列定义给出最小正整数 m，使 m(n−1)+1 与 C(mn²,mn) 互素。评论首条猜想每个正整数 n 都有 a(n) ≤ √(3n+4)。次条报告核验至 30000。作者栏署名 Zhi-Wei Sun，日期为 2025 年 10 月 25 日。https://oeis.org/A390107"
+        },
+        "dependencies": "Target 只导入 Mathlib，使用 Nat.choose、Nat.Coprime、自然数算术与次序。原文对应论证用到最大公因数的定义、正自然数的良序以及实数非负区间上的平方保序。",
+        "domains": "n、m 和比较量 t 在 Lean 中取自然数，以严格正值前提对应原文的正整数域。互素关系和平方比较都在自然数中解释。将自然数嵌入实数即可比较原文的平方根。",
+        "evidence": {
+          "audit_sha256": "1c1072463375d19fec5abebae35bf52c7cd50457ae2d06ddb197e9a5bb48314d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0553b84a4a47bdfd2cf9f9cb3eca1da6d8ed83c10458d1d9625e00aacac513e6"
+        },
+        "nonvacuity": "n=3 时 m=1 给出 gcd(3,84)=3，m=2 给出 gcd(5,18564)=1。因此 a(3)=2 且 4 ≤ 13，这同时检验互素条件、最小性和平方界。https://oeis.org/A390107",
+        "preparer": "site-publication-acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
+        "reviewer": "site-review-UJNkF-pN9SFy6_-5aNSwnksC8N7kRGlZEZp-ihDNdUM",
+        "source_sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b",
+        "target_digest": "c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "OEIS entry A390107. Sequence definition and first comment under Comments. The Author section lists Zhi-Wei Sun and dates the entry October 25, 2025.\nOEIS 条目 A390107。数列定义及评论栏首条。作者栏署名孙智伟，日期为二〇二五年十月二十五日。",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun authored the OEIS entry, which states the bounded coprimality conjecture and reports a finite check. Yuqing He and Pingzhi Yuan isolated the related diagonal nondivisibility question in their paper. Trureturing proved that earlier positive-witness assertion in the cited Lean revision.\n孙智伟署名的 OEIS 条目提出了有界互素猜想，并报告了有限范围内的核验。Yuqing He 与 Pingzhi Yuan 在论文中单独提出了相关的对角不整除问题。Trureturing 在所引 Lean 固定版本中证明了该项较早的不整除见证命题。",
+        "revision": "acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
+        "sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b"
+      },
+      "state": "ready",
+      "target_digest": "c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15"
     }
   }
 }
