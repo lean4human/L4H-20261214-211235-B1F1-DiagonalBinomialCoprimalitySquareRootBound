@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-211235-B1F1-DiagonalBinomialCoprimalitySquareRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15",
+      "source": {
+        "revision": "acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
+        "path": "README.md",
+        "sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "OEIS entry A390107. Sequence definition and first comment under Comments. The Author section lists Zhi-Wei Sun and dates the entry October 25, 2025.\nOEIS 条目 A390107。数列定义及评论栏首条。作者栏署名孙智伟，日期为二〇二五年十月二十五日。",
+        "prior_credit": "Zhi-Wei Sun authored the OEIS entry, which states the bounded coprimality conjecture and reports a finite check. Yuqing He and Pingzhi Yuan isolated the related diagonal nondivisibility question in their paper. Trureturing proved that earlier positive-witness assertion in the cited Lean revision.\n孙智伟署名的 OEIS 条目提出了有界互素猜想，并报告了有限范围内的核验。Yuqing He 与 Pingzhi Yuan 在论文中单独提出了相关的对角不整除问题。Trureturing 在所引 Lean 固定版本中证明了该项较早的不整除见证命题。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $m$ satisfying the following equality, when such an integer exists.\n$$\n\\gcd\\!\\left(m(n-1)+1,\\binom{mn^2}{mn}\\right)=1.\n$$\n\nProve or disprove that for every positive integer $n$, such a least witness exists and satisfies\n$$\na(n)\\le \\sqrt{3n+4}.\n$$",
+          "title": "Sun’s square-root bound for the least coprime witness in diagonal binomial coefficients",
+          "value": "The conjecture gives an explicit upper bound on the least witness for simultaneous avoidance of every prime factor of the moving divisor. A positive answer also yields a nondivisibility witness for each diagonal parameter at least three."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，若存在满足下式的正整数 $m$，记其中最小者为 $a(n)$。\n$$\n\\gcd\\!\\left(m(n-1)+1,\\binom{mn^2}{mn}\\right)=1.\n$$\n\n证明或否证该猜想。对每个正整数 $n$，这样的最小见证都存在，并且满足\n$$\na(n)\\le \\sqrt{3n+4}.\n$$",
+          "title": "孙智伟关于对角二项式系数最小互素见证的平方根上界猜想",
+          "value": "该猜想给出最小见证的显式上界，要求二项式系数避开随见证变化的除数的所有素因子。若猜想成立，则对每个至少为三的对角参数也能得到正整数不整除见证。"
+        }
+      }
+    }
+  }
 }
