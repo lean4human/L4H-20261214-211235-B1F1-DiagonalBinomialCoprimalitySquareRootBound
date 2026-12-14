@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时正值前提为假。n=1 和 n=2 满足该前提，旧题的 k ≥ 3 阈值属于所引的更早命题。",
+      "clause": "positive-parameter",
+      "conclusion": "Target 的蕴含对全部正整数 n 生效，覆盖 n=1、n=2 及任意大的 n。OEIS 所报告的有限计算范围没有进入命题。",
+      "definitions": "0 < n 等价于 n ≥ 1。正整数经自然嵌入与这部分自然数一一对应。",
+      "dependencies": "自然数全称量词、自然数严格次序及正整数的自然数表示。",
+      "hypotheses": "OEIS 评论首条明确写 for all n > 0。冻结 README 给出的 n 域与数列从 1 开始的 offset 一致。",
+      "nonvacuity": "n=1 处 m=1 即满足。n=2 处 m=2 满足，且 m=1 的 gcd 为 2。",
+      "quantifiers": "外层对每个 n ∈ ℕ 量化。满足 0 < n 的任意 n 都必须有其自身的正整数见证，m 可随 n 改变。",
+      "scope_and_credit": "逐字证据在 README 第 10 行与 Target 第 4 行，量词来自孙智伟所署 OEIS 条目的评论首条。https://oeis.org/A390107",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若放入 m=0，则移动因子为 1 且 C(0,0)=1，会产生与原文正整数定义不符的候选。Target 的 0 < m 排除它。",
+      "clause": "positive-witness",
+      "conclusion": "Target 给出 Sₙ 非空，并以同一正见证兑现原文定义和结论。若某个正 n 的 Sₙ 为空，则该 n 的存在断言失败。",
+      "definitions": "Sₙ 是满足 gcd(m(n−1)+1,C(mn²,mn))=1 的正整数 m 的集合。Target 的存在量词要求 Sₙ 具有一个满足其余合取条件的元素。",
+      "dependencies": "自然数存在量词与合取。对非空正整数集合，最小元的存在由良序性保证。",
+      "hypotheses": "README 第 5 行按存在时定义 a(n)，第 10 行为每个正 n 要求存在。OEIS 全称不等式中的 a(n) 引用数列定义的最小正互素见证。",
+      "nonvacuity": "n=3 可取 m=2。移动因子 5 与 C(18,6)=18564 互素，且 2² ≤ 13。",
+      "quantifiers": "每个固定的正 n 之下存在 m ∈ ℕ。正性、互素、平方界和最小性均约束同一个 m。",
+      "scope_and_credit": "逐字证据在 README 第 10 行与 Target 第 5 行。正见证的要求来自 OEIS 数列定义，a(3) 的可行值见示例栏。https://oeis.org/A390107",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时上、下标均为 m，因此 C(m,m)=1。n>1 时上标严格大于下标。",
+      "clause": "diagonal-binomial",
+      "conclusion": "Target 第 6 行保留了 m·n² 与 m·n 的次序和指数。第 9 行以 t 替换 m 后给出完全相同的二项式构造。",
+      "definitions": "上标 k=mn²，下标 j=mn，k−j=mn(n−1) ≥ 0。Nat.choose k j 在 0 ≤ j ≤ k 的范围给出阶乘定义 k!/(j!(k−j)!)。",
+      "dependencies": "Nat.choose 的标准自然数定义、自然数乘方和阶乘恒等式。",
+      "hypotheses": "n ≥ 1 使 n² ≥ n，乘以正 m 即得 mn² ≥ mn。原文阶乘定义的下标条件因此在全题域成立。",
+      "nonvacuity": "n=3、m=2 时上标为 18，下标为 6，C(18,6)=18564，和 OEIS 示例相符。",
+      "quantifiers": "每对正 n,m 固定一项二项式系数。比较最小性时，把 m 换为任意正 t，同一 n 继续决定两个下标。",
+      "scope_and_credit": "逐字证据在 README 第 7 行与 Target 第 6 行。README 第 21 行和 OEIS 数列定义给出相同的阶乘定义。https://oeis.org/A390107",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时 d=1，gcd(1,1)=1。此时 1 整除 C，因而从互素推出不整除需要 d>1。",
+      "clause": "coprimality",
+      "conclusion": "冻结条件正好要求原文的最大公因数为 1。当 d>1 且 d∣C 时，gcd(d,C)=d，故互素推出 d∤C。上游证明构造可给出 d=49 且 gcd(d,C)=7 的不整除见证，说明该判定的差别。",
+      "definitions": "Nat.Coprime d C 表示 gcd(d,C)=1。因 n ≥ 1，Lean 的自然数减法 n−1 与整数公式中的差相同，故 d=m(n−1)+1。",
+      "dependencies": "Nat.Coprime 与 Nat.gcd 的定义，以及若 d 整除 C 则 gcd(d,C)=d 的标准性质。",
+      "hypotheses": "d ≥ 1，C 为正整数。对 n ≥ 2 的正 m，有 d ≥ 2。d 的每个素因子都不整除 C，恰好对应 gcd(d,C)=1。",
+      "nonvacuity": "n=3 时 m=1 得 gcd(3,84)=3，m=2 得 gcd(5,18564)=1。该条件在同一 n 下可以失败，也可以成立。",
+      "quantifiers": "对选出的 m 检验互素，对每个用于最小性比较的 t 也用同一判定。每个判定都用该见证自己的移动因子。",
+      "scope_and_credit": "逐字证据在 README 第 7 行与 Target 第 6 行。互素来自孙智伟的 OEIS 数列定义。Trureturing 的 result 对应 He–Yuan 附注的不整除判断。https://oeis.org/A390107 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L32-L34",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=m 时比较为等号。t=0 被排除。对小于 m 的正 t，比较迫使互素条件失败。",
+      "clause": "least-witness",
+      "conclusion": "若 Target 成立，对任意正 n 取其 m，两个合取和全称比较给出 a(n)=m。反之，若原文的 a(n) 存在，则取 m=a(n)，其成员资格与最小元性质分别给出互素性和全称比较。",
+      "definitions": "m∈Sₙ 且对每个 t∈Sₙ 有 m≤t，正是 m=min Sₙ。全序的反对称性使该 m 唯一。",
+      "dependencies": "正自然数的良序性和自然数次序的反对称性。t 的比较重复使用同一个 Nat.choose 与 Nat.Coprime 谓词。",
+      "hypotheses": "m 本身的正性与互素性来自前面的合取。任意 t 进入比较只需正性与互素性，所以最小性的对象恰是整个 Sₙ。",
+      "nonvacuity": "n=3 时，唯一小于 2 的正 t 是 1，gcd(3,84)=3，而 m=2 互素。于是 a(3)=2。",
+      "quantifiers": "给定 n 和选出的正互素见证 m，对每个自然数 t，若 t>0 且满足同一 n 的互素谓词，就要求 m ≤ t。",
+      "scope_and_credit": "逐字证据在 README 第 5 行与 Target 第 8 至 10 行。最小性来自孙智伟所署条目的数列定义。https://oeis.org/A390107",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时 1²≤7。n=32 时界的右端为 100，所以 m=10 取等号而 m=11 超界。",
+      "clause": "square-root-bound",
+      "conclusion": "若 m≤√(3n+4)，对两侧平方得 m²≤3n+4。反之，若 m²≤3n+4 却有 m>√(3n+4)，非负实数上的严格平方单调性会给出 m²>3n+4，矛盾。故原文界与 Lean 比较等价，且均允许等号。",
+      "definitions": "自然数到实数的标准嵌入保留和、积、平方与次序。m≥0 且 3n+4≥0，故 √(3n+4)≥0，其平方为 3n+4。",
+      "dependencies": "自然数与实数的保序嵌入、非负实数平方的严格单调性及平方根的非负性。",
+      "hypotheses": "m=a(n) 来自见证的成员资格与最小性。正 n、m 确保比较两侧都可用非负实数上的平方单调性。",
+      "nonvacuity": "固定 OEIS 数据给出 a(32)=10。以整数二项式和 gcd 逐项复核，m 从 1 到 10 的 gcd 依次为 32、3、2、5、156、17、2、3、280、1。因此最小见证的平方恰为 100。",
+      "quantifiers": "给定每个正 n，平方比较约束同一个最小正互素见证 m。右端 3n+4 由 n 决定。",
+      "scope_and_credit": "逐字证据在 README 第 12 行与 Target 第 7 行。常数 3 和 4 及非严格比较来自孙智伟所署条目的评论首条。https://oeis.org/A390107",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0553b84a4a47bdfd2cf9f9cb3eca1da6d8ed83c10458d1d9625e00aacac513e6",
+  "repository": "lean4human/L4H-20261214-211235-B1F1-DiagonalBinomialCoprimalitySquareRootBound",
+  "reviewer_operation": "site-review-UJNkF-pN9SFy6_-5aNSwnksC8N7kRGlZEZp-ihDNdUM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-211235-B1F1-DiagonalBinomialCoprimalitySquareRootBound 的冻结修订为 1，源提交为 acdaa8a458f564b7a6952fcfd156a0da49fcfa8a。review-context.json 与 HTTP 200 管理回执的正文完全相同，登记详情中的永久题号、仓库、登记修订及已发布修订与冻结坐标相符。README 第 1、5 至 12、17、21 行的标题、题面、出处、定义与登记和出版请求的英文字段逐字相符。登记和请求中的中文字段一致，中文题面保留了存在、最小性及非严格上界。登记的 leanStatement 解码后与冻结 Target.lean、实施目录的 Target.lean 及出版请求的 leanStatement 逐字节相同，包括末尾换行。重算 Target 的 SHA-256 得 c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15，与管理坐标相同。\n\n固定 OEIS HTML 的 SHA-256 为 3d1b1ccc010e91b1f846cf9f9e3b0cf2cd891dcc68c7b21a264c5b18af1beed4，与条目 3373 的来源清单相同。原文第 131 行定义 “Least positive integer m such that m*(n-1) + 1 is relatively prime to C(m*n^2, m*n), where C(k, j) denotes the binomial coefficient k!/(j!*(k-j)!).” 第 200 行解码为 “Conjecture: a(n) <= sqrt(3*n + 4) for all n > 0.” 第 202 行报告 “This has been verified for n <= 30000.” 第 353 行作者栏为 “Zhi-Wei Sun, Oct 25 2025”。上述定义和首条评论共同要求每个正 n 的最小值存在并满足上界。30000 是所报告的计算核验范围，全称量词覆盖全部正整数。第 258 行和第 260 行分别给出 a(3)=2 和 a(5)=2 的示例。登记的 open-question 与所引首条评论的猜想表述相符。https://oeis.org/A390107\n\nOEIS 第 204 行回述孙智伟较早的对角不整除断言。固定 He–Yuan PDF 的 SHA-256 为 41b9acbfa2d796542cd4564c8bafc242baed7bec59bd2d47d5100eca237dcfd5，与来源登记相同。首页署名 Yuqing He 和 Pingzhi Yuan。PDF 第 3 页即印刷第 431 页将 Conjecture 1.7 归于 Sun 2012 年期刊 Conjecture 1.10。Theorem 1.9 的假设包含 k ≠ l，紧接其后的 Remark 明确提出对每个 k ≥ 3 找正整数 r 使 ((k−1)r+1) ∤ C(k²r,kr)，并说明作者当时尚未证明。2012 年期刊编号及第二条蕴含的定位由这段重述、OEIS 的回引和随附 Library 来源说明交叉支持。供审材料中的原始文本核对覆盖 OEIS 与 He–Yuan，2012 年期刊条目按这些引文核对。令 d=(k−1)r+1，A=C(kr,r)，R=C(kr,r−1)，C=C(k²r,kr)。相邻二项式恒等式给出 dR=rA，且 gcd(d,r)=1。因 A>0，RC/A=rC/d 是整数当且仅当 d 整除 C。这核对了早先乘积整除式与附注中移动因子的关系。https://doi.org/10.1017/S1446788712000171 https://oeis.org/A390107 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md\n\n固定提交 50f87a5ea580d2bba98f99482c9e322ec52522fe 的 Lean、dossier、Library、Blueprint、Golden 五件材料均重算了 SHA-256 和 Git blob 标识，与来源清单相符。Lean 第 33 至 34 行的 claim 逐项对应 He–Yuan 附注，第 451 至 456 行的 result 证明该 claim。Blueprint 的 proved 记录和同一提交的 Golden 固定记录对应此声明。上游构造取素数 p > k+1，再取正指数 e 为 φ(k−1) 的倍数，使 r=(pᵉ−1)/(k−1) 且移动因子为 pᵉ。Kummer 估计给出二项式系数中的 p 指数至多为 e−1，足以判定不整除。附录目录的 Solution.lean 直接引用 result，它对应较早的不整除目标。此处对实施件作静态核对，计算例子用整数算术复核。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L32-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L398-L456 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Problems/sun-diagonal-binomial-nondivisibility.md https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.md\n\n令旧题的 k 等于本题的 n、旧题的 r 等于本题的 m。两式的移动因子与二项式系数逐项相等。对 n ≥ 3，移动因子大于一，所以本题的互素见证自动是不整除见证。旧构造的实例 k=4、p=7、e=2、r=16 满足移动因子为 49。64 与 192 相加时在七进制恰有一次进位，所以 C(256,64) 的 7 进赋值为 1，最大公因数恰为 7，同时 16² 大于 3·4+4。故较早定理的见证性质不足以推出本题的互素条件或界。冻结题面和登记把 2025 年猜想归于孙智伟，把 2024 年的对角附问归于 He 与 Yuan，把该附问的 Lean 证明归于 Trureturing。https://oeis.org/A390107 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L398-L456\n\n格式对照 remark3Item2/remark3Item2 下的 request.json、response.json、after.json 与 disclosure.json。响应为 HTTP 200，后续回执为修订 2 且状态为 submitted，披露回执记录原请求修订 1 的 outcome 为 accepted。去除 agentDisclosure 后对请求按键排序并以紧凑 UTF-8 JSON 序列化，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露回执的 requestDigest 一致。本件证据采用同一结构的 proposal 和 audit，reading 为 en 与 zh 两组纯文字字段，逐条使用 supported 和 matches 对应的审计字段，并在证据根保留三个冻结坐标。",
+  "source_digest": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b",
+  "target_id": "proposition"
+}
