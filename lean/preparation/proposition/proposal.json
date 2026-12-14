@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-parameter",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such a least witness exists",
+      "id": "positive-witness",
+      "lean_fragment": "∃ m : ℕ, 0 < m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\binom{mn^2}{mn}",
+      "id": "diagonal-binomial",
+      "lean_fragment": "Nat.choose (m * n ^ 2) (m * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gcd\\!\\left(m(n-1)+1,\\binom{mn^2}{mn}\\right)=1.",
+      "id": "coprimality",
+      "lean_fragment": "Nat.Coprime (m * (n - 1) + 1) (Nat.choose (m * n ^ 2) (m * n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the least positive integer $m$ satisfying the following equality",
+      "id": "least-witness",
+      "lean_fragment": "(∀ t : ℕ, 0 < t →\n        Nat.Coprime (t * (n - 1) + 1) (Nat.choose (t * n ^ 2) (t * n)) →\n        m ≤ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\le \\sqrt{3n+4}.",
+      "id": "square-root-bound",
+      "lean_fragment": "m ^ 2 ≤ 3 * n + 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the conjecture as the existence of a positive coprime witness for every positive parameter. It encodes the square-root bound as a comparison of natural numbers and gives leastness by comparing the witness with every positive coprime candidate.",
+      "credit": "Zhi-Wei Sun proposed the square-root bound in OEIS entry A390107 and reported checks through thirty thousand. His earlier divisibility conjecture led Yuqing He and Pingzhi Yuan to state the diagonal nondivisibility question explicitly. Trureturing contributors proved that earlier diagonal assertion in Lean.",
+      "motivation": "For each positive diagonal parameter, the binomial coefficient and the integer tested against it both change with the witness. Sun asks how small the first witness can be when the two numbers must be relatively prime.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the least positive integer $m$ satisfying the following equality, when such an integer exists.\n$$\n\\gcd\\!\\left(m(n-1)+1,\\binom{mn^2}{mn}\\right)=1.\n$$\n\nProve or disprove that for every positive integer $n$, such a least witness exists and satisfies\n$$\na(n)\\le \\sqrt{3n+4}.\n$$",
+      "title": "Sun’s square-root bound for the least coprime witness in diagonal binomial coefficients"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 陈述要求每个正整数参数都有正整数互素见证。它用自然数比较表达平方根界，并把见证与所有正整数互素候选比较，从而表达最小性。",
+      "credit": "孙智伟在 OEIS 条目 A390107 提出平方根上界猜想，并报告已核验至三万。他早先的整除猜想促使 He 与 Yuan 明确提出对角不整除问题。Trureturing 贡献者用 Lean 证明了较早的对角命题。",
+      "motivation": "对每个正整数对角参数，二项式系数和用来检验它的整数都会随见证变化。孙智伟询问，使这两个数互素的首个见证可以有多小。",
+      "statement": "对每个正整数 $n$，若存在满足下式的正整数 $m$，记其中最小者为 $a(n)$。\n$$\n\\gcd\\!\\left(m(n-1)+1,\\binom{mn^2}{mn}\\right)=1.\n$$\n\n证明或否证该猜想。对每个正整数 $n$，这样的最小见证都存在，并且满足\n$$\na(n)\\le \\sqrt{3n+4}.\n$$",
+      "title": "孙智伟关于对角二项式系数最小互素见证的平方根上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-211235-B1F1-DiagonalBinomialCoprimalitySquareRootBound",
+  "review_scope": {
+    "boundary_cases": "n=1 时移动因子和二项式系数均为 1，所以 a(1)=1。n=2 时 m=1 的最大公因数为 2，m=2 的最大公因数为 1，故 a(2)=2。n=0 与 m=0 被正值条件排除。n=32 时 a(32)=10，平方界取等号。",
+    "correspondence": {
+      "conclusion": "对每个正整数 n，存在满足互素条件的最小正整数 m，且 m 的平方至多为 3n+4。正整数上的平方保序使这个界与原文的平方根界等价。",
+      "correspondence": "Target 第 4 至 10 行依次给出 n 的全称量词、m 的正值存在量词、自然数互素、平方界以及对任意正互素见证 t 的比较。Nat.choose 的两项分别是 mn² 与 mn。令 Sₙ 为满足条件的正整数集合。原文断言 Sₙ 非空且 min Sₙ ≤ √(3n+4)，Target 的见证正是 min Sₙ。",
+      "definitions": "a(n) 是同一 n 下全部正互素见证中的最小值。C(k,j) 是 k! 除以 j!(k−j)!。当 n,m 为正整数时，0 < mn ≤ mn²，且两项之间的差为 mn(n−1)。",
+      "hypotheses": "对所有正整数 n，选取可依赖于 n 的正整数 m。检验最小性时，比较量 t 取同一 n 下的所有正整数，并在 t 满足同一互素条件时要求 m ≤ t。",
+      "reviewer": "site-review-UJNkF-pN9SFy6_-5aNSwnksC8N7kRGlZEZp-ihDNdUM",
+      "scope": "本审查对应永久题号 L4H-20261214-211235-B1F1-DiagonalBinomialCoprimalitySquareRootBound 的冻结修订 1。对照孙智伟 2025 年 OEIS 猜想、2012 年母猜想的引述、He 与 Yuan 2024 年明确提出的对角不整除子问，以及 Trureturing 对该子问的固定定理。https://oeis.org/A390107 https://doi.org/10.1017/S1446788712000171 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L456",
+      "source_statement": "OEIS A390107 的数列定义给出最小正整数 m，使 m(n−1)+1 与 C(mn²,mn) 互素。评论首条猜想每个正整数 n 都有 a(n) ≤ √(3n+4)。次条报告核验至 30000。作者栏署名 Zhi-Wei Sun，日期为 2025 年 10 月 25 日。https://oeis.org/A390107"
+    },
+    "dependencies": "Target 只导入 Mathlib，使用 Nat.choose、Nat.Coprime、自然数算术与次序。原文对应论证用到最大公因数的定义、正自然数的良序以及实数非负区间上的平方保序。",
+    "domains": "n、m 和比较量 t 在 Lean 中取自然数，以严格正值前提对应原文的正整数域。互素关系和平方比较都在自然数中解释。将自然数嵌入实数即可比较原文的平方根。",
+    "nonvacuity": "n=3 时 m=1 给出 gcd(3,84)=3，m=2 给出 gcd(5,18564)=1。因此 a(3)=2 且 4 ≤ 13，这同时检验互素条件、最小性和平方界。https://oeis.org/A390107",
+    "preparer": "site-publication-acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
+    "reviewer": "site-review-UJNkF-pN9SFy6_-5aNSwnksC8N7kRGlZEZp-ihDNdUM",
+    "source_sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b",
+    "target_digest": "c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "OEIS entry A390107. Sequence definition and first comment under Comments. The Author section lists Zhi-Wei Sun and dates the entry October 25, 2025.\nOEIS 条目 A390107。数列定义及评论栏首条。作者栏署名孙智伟，日期为二〇二五年十月二十五日。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun authored the OEIS entry, which states the bounded coprimality conjecture and reports a finite check. Yuqing He and Pingzhi Yuan isolated the related diagonal nondivisibility question in their paper. Trureturing proved that earlier positive-witness assertion in the cited Lean revision.\n孙智伟署名的 OEIS 条目提出了有界互素猜想，并报告了有限范围内的核验。Yuqing He 与 Pingzhi Yuan 在论文中单独提出了相关的对角不整除问题。Trureturing 在所引 Lean 固定版本中证明了该项较早的不整除见证命题。",
+    "revision": "acdaa8a458f564b7a6952fcfd156a0da49fcfa8a",
+    "sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b"
+  },
+  "source_digest": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b",
+  "sources": {
+    "README.md": {
+      "sha256": "758bc4667c4ea6fc9eaff9c8de93b02ae321a5d14d55dae0193721663d41fa2b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ m : ℕ, 0 < m ∧\n      Nat.Coprime (m * (n - 1) + 1) (Nat.choose (m * n ^ 2) (m * n)) ∧\n      m ^ 2 ≤ 3 * n + 4 ∧\n      (∀ t : ℕ, 0 < t →\n        Nat.Coprime (t * (n - 1) + 1) (Nat.choose (t * n ^ 2) (t * n)) →\n        m ≤ t)\n",
+    "state": "preparing",
+    "target_digest": "c6e710bc380a35194800f07a9d74b8a85e3477da5f8b6962dcae3f0cf4ef0f15"
+  },
+  "target_id": "proposition"
+}
